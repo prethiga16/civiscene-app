@@ -10,15 +10,18 @@ import 'screens/profile_screen.dart';
 import 'screens/quiz_screen.dart';
 import 'screens/scenarios_screen.dart';
 import 'screens/splash_screen.dart';
+import 'l10n/app_strings.dart';
 import 'services/auth_service.dart';
 import 'services/bookmark_service.dart';
 import 'services/notification_service.dart';
+import 'services/settings_service.dart';
 import 'theme/app_theme.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await BookmarkService.instance.init();
   await NotificationService.instance.init();
+  await SettingsService.instance.init();
   runApp(const CivisceneApp());
 }
 
@@ -27,15 +30,23 @@ class CivisceneApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Civiscene',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.lightTheme,
-      home: const SplashScreen(
-        nextScreen: OnboardingScreen(
-          nextScreen: LoginScreen(nextScreen: MainShell()),
-        ),
-      ),
+    return ListenableBuilder(
+      listenable: SettingsService.instance,
+      builder: (context, _) {
+        final settings = SettingsService.instance;
+        return MaterialApp(
+          title: 'Civiscene',
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.lightTheme,
+          darkTheme: AppTheme.darkTheme,
+          themeMode: settings.themeMode,
+          home: const SplashScreen(
+            nextScreen: OnboardingScreen(
+              nextScreen: LoginScreen(nextScreen: MainShell()),
+            ),
+          ),
+        );
+      },
     );
   }
 }
@@ -80,43 +91,42 @@ class _MainShellState extends State<MainShell> {
         index: _selectedIndex,
         children: pages,
       ),
-      bottomNavigationBar: Container(
-        decoration: const BoxDecoration(
-          border: Border(
-            top: BorderSide(color: Color(0xFFF3F4F6)),
-          ),
-        ),
-        child: NavigationBar(
-          selectedIndex: _selectedIndex,
-          onDestinationSelected: _onTabSelected,
-          destinations: const [
-            NavigationDestination(
-              icon: Icon(Icons.home_outlined),
-              selectedIcon: Icon(Icons.home_rounded),
-              label: 'Home',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.explore_outlined),
-              selectedIcon: Icon(Icons.explore_rounded),
-              label: 'Explore',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.theater_comedy_outlined),
-              selectedIcon: Icon(Icons.theater_comedy_rounded),
-              label: 'Scenarios',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.quiz_outlined),
-              selectedIcon: Icon(Icons.quiz_rounded),
-              label: 'Quiz',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.person_outline_rounded),
-              selectedIcon: Icon(Icons.person_rounded),
-              label: 'Profile',
-            ),
-          ],
-        ),
+      bottomNavigationBar: ListenableBuilder(
+        listenable: SettingsService.instance,
+        builder: (context, _) {
+          final lang = SettingsService.instance.languageCode;
+          return NavigationBar(
+            selectedIndex: _selectedIndex,
+            onDestinationSelected: _onTabSelected,
+            destinations: [
+              NavigationDestination(
+                icon: const Icon(Icons.home_outlined),
+                selectedIcon: const Icon(Icons.home_rounded),
+                label: AppStrings.tr('home', lang),
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.explore_outlined),
+                selectedIcon: const Icon(Icons.explore_rounded),
+                label: AppStrings.tr('explore', lang),
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.theater_comedy_outlined),
+                selectedIcon: const Icon(Icons.theater_comedy_rounded),
+                label: AppStrings.tr('scenarios', lang),
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.quiz_outlined),
+                selectedIcon: const Icon(Icons.quiz_rounded),
+                label: AppStrings.tr('quiz', lang),
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.person_outline_rounded),
+                selectedIcon: const Icon(Icons.person_rounded),
+                label: AppStrings.tr('profile', lang),
+              ),
+            ],
+          );
+        },
       ),
     );
   }

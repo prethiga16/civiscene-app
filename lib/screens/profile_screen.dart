@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import '../l10n/app_strings.dart';
 import '../services/auth_service.dart';
 import '../services/bookmark_service.dart';
+import '../services/settings_service.dart';
 import '../theme/app_theme.dart';
 import 'bookmarks_screen.dart';
 
@@ -24,13 +26,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
   void _openAccountSettings() {
     showModalBottomSheet<void>(
       context: context,
-      backgroundColor: AppTheme.cardWhite,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (context) {
-        return StatefulBuilder(
-          builder: (context, setModalState) {
+        return ListenableBuilder(
+          listenable: SettingsService.instance,
+          builder: (context, _) {
+            final settings = SettingsService.instance;
+            final lang = settings.languageCode;
             return Padding(
               padding: const EdgeInsets.fromLTRB(24, 20, 24, 32),
               child: Column(
@@ -38,8 +42,61 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Account Settings',
+                    AppStrings.tr('settings', lang),
                     style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                  const SizedBox(height: 16),
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    activeThumbColor: AppTheme.primaryOrange,
+                    secondary: const Icon(
+                      Icons.dark_mode_outlined,
+                      color: AppTheme.primaryOrange,
+                    ),
+                    title: Text(AppStrings.tr('dark_mode', lang)),
+                    value: settings.isDarkMode,
+                    onChanged: settings.setDarkMode,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    AppStrings.tr('language', lang),
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      ChoiceChip(
+                        label: const Text('English'),
+                        selected: lang == 'en',
+                        onSelected: (_) => settings.setLanguage('en'),
+                        selectedColor: AppTheme.primaryOrange,
+                        labelStyle: TextStyle(
+                          color: lang == 'en' ? Colors.white : null,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      ChoiceChip(
+                        label: const Text('தமிழ்'),
+                        selected: lang == 'ta',
+                        onSelected: (_) => settings.setLanguage('ta'),
+                        selectedColor: AppTheme.primaryOrange,
+                        labelStyle: TextStyle(
+                          color: lang == 'ta' ? Colors.white : null,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      ChoiceChip(
+                        label: const Text('हिन्दी'),
+                        selected: lang == 'hi',
+                        onSelected: (_) => settings.setLanguage('hi'),
+                        selectedColor: AppTheme.primaryOrange,
+                        labelStyle: TextStyle(
+                          color: lang == 'hi' ? Colors.white : null,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
                   ),
                   const SizedBox(height: 16),
                   SwitchListTile(
@@ -50,24 +107,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     value: _notificationsEnabled,
                     onChanged: (value) {
                       setState(() => _notificationsEnabled = value);
-                      setModalState(() {});
                     },
-                  ),
-                  const ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: Icon(
-                      Icons.palette_outlined,
-                      color: AppTheme.primaryOrange,
-                    ),
-                    title: Text('App Theme'),
-                    subtitle: Text('Civiscene Orange & White (Light)'),
                   ),
                   const SizedBox(height: 12),
                   SizedBox(
                     width: double.infinity,
                     child: FilledButton(
                       onPressed: () => Navigator.of(context).pop(),
-                      child: const Text('Done'),
+                      child: Text(AppStrings.tr('done', lang)),
                     ),
                   ),
                 ],

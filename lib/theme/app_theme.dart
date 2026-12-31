@@ -124,4 +124,67 @@ class AppTheme {
       ),
     );
   }
+
+  static ThemeData get darkTheme {
+    const darkBg = Color(0xFF111827);
+    const darkCard = Color(0xFF1F2937);
+    const darkBorder = Color(0xFF374151);
+
+    final colorScheme = ColorScheme.fromSeed(
+      seedColor: primaryOrange,
+      brightness: Brightness.dark,
+      primary: primaryOrange,
+      onPrimary: Colors.white,
+      secondary: deepOrange,
+      surface: darkBg,
+      onSurface: Colors.white,
+    );
+
+    final baseTextTheme = GoogleFonts.plusJakartaSansTextTheme(
+      ThemeData.dark().textTheme,
+    );
+
+    return ThemeData(
+      useMaterial3: true,
+      colorScheme: colorScheme,
+      scaffoldBackgroundColor: darkBg,
+      textTheme: baseTextTheme,
+      appBarTheme: AppBarTheme(
+        backgroundColor: darkCard,
+        foregroundColor: Colors.white,
+        elevation: 0,
+        titleTextStyle: GoogleFonts.plusJakartaSans(
+          fontSize: 22,
+          fontWeight: FontWeight.w800,
+          color: Colors.white,
+          letterSpacing: -0.4,
+        ),
+      ),
+      cardTheme: CardThemeData(
+        color: darkCard,
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: const BorderSide(color: darkBorder),
+        ),
+        margin: EdgeInsets.zero,
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          backgroundColor: primaryOrange,
+          foregroundColor: Colors.white,
+          elevation: 0,
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+        ),
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: darkCard,
+        elevation: 0,
+        indicatorColor: deepOrange.withValues(alpha: 0.35),
+      ),
+    );
+  }
 }
