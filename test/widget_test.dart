@@ -46,10 +46,10 @@ void main() {
       expect(find.text('Quiz'), findsOneWidget);
       expect(find.text('Profile'), findsOneWidget);
 
-      // Verify tapping Quiz tab opens the interactive quiz
+      // Verify tapping Quiz tab opens the interactive quiz (100 questions)
       await tester.tap(find.text('Quiz'));
       await tester.pumpAndSettle();
-      expect(find.text('Question 1 of 3'), findsOneWidget);
+      expect(find.text('Question 1 of 100'), findsOneWidget);
 
       // Verify tapping Scenarios tab opens scenarios (30 total)
       await tester.tap(find.text('Scenarios').last);
