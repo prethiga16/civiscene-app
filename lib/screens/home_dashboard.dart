@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../services/auth_service.dart';
 import '../theme/app_theme.dart';
+import 'civic_rights_screen.dart';
 
 class _DashboardSectionItem {
   final IconData icon;
@@ -84,9 +85,13 @@ class _HomeDashboardState extends State<HomeDashboard> {
       widget.onNavigateTab!(3);
       return;
     }
-    if ((title == 'Civic Rights' ||
-            title == 'Civic Duties' ||
-            title == 'Government Services') &&
+    if (title == 'Civic Rights') {
+      Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => const CivicRightsScreen()),
+      );
+      return;
+    }
+    if ((title == 'Civic Duties' || title == 'Government Services') &&
         widget.onNavigateTab != null) {
       widget.onNavigateTab!(1);
       return;

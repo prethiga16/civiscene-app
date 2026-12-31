@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'screens/auth/login_screen.dart';
+import 'screens/civic_rights_screen.dart';
 import 'screens/home_dashboard.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/quiz_screen.dart';
@@ -541,6 +542,14 @@ class ExploreTab extends StatelessWidget {
               child: InkWell(
                 borderRadius: BorderRadius.circular(20),
                 onTap: () {
+                  if (index == 0) {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const CivicRightsScreen(),
+                      ),
+                    );
+                    return;
+                  }
                   if (index == 3 && onNavigateTab != null) {
                     onNavigateTab!(3);
                     return;
