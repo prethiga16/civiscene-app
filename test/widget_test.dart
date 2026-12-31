@@ -39,36 +39,27 @@ void main() {
       await tester.pump(const Duration(milliseconds: 600));
       await tester.pumpAndSettle();
 
-      // MainShell bottom navigation & Home Dashboard sections should be visible
+      // MainShell 5-tab bottom navigation should be visible
       expect(find.text('Home'), findsOneWidget);
       expect(find.text('Explore'), findsOneWidget);
-      expect(find.text('Report'), findsOneWidget);
+      expect(find.text('Scenarios'), findsWidgets);
+      expect(find.text('Quiz'), findsOneWidget);
       expect(find.text('Profile'), findsOneWidget);
-      expect(find.text('Welcome back, Alex Citizen!'), findsOneWidget);
-      expect(find.text('Test Your Civic Knowledge'), findsOneWidget);
-      expect(find.text('Civic Rights'), findsOneWidget);
 
-      final dashboardScrollable = find.byType(Scrollable).first;
-      await tester.scrollUntilVisible(
-        find.text('Civic Duties'),
-        200,
-        scrollable: dashboardScrollable,
-      );
-      expect(find.text('Civic Duties'), findsOneWidget);
+      // Verify tapping Quiz tab opens the interactive quiz
+      await tester.tap(find.text('Quiz'));
+      await tester.pumpAndSettle();
+      expect(find.text('Question 1 of 3'), findsOneWidget);
 
-      await tester.scrollUntilVisible(
-        find.text('Government Services'),
-        200,
-        scrollable: dashboardScrollable,
-      );
-      expect(find.text('Government Services'), findsOneWidget);
+      // Verify tapping Scenarios tab opens scenarios
+      await tester.tap(find.text('Scenarios').last);
+      await tester.pumpAndSettle();
+      expect(find.text('Broken Streetlight'), findsOneWidget);
 
-      await tester.scrollUntilVisible(
-        find.text('Scenarios'),
-        200,
-        scrollable: dashboardScrollable,
-      );
-      expect(find.text('Scenarios'), findsOneWidget);
+      // Verify tapping Profile tab shows signed-in user and Sign Out
+      await tester.tap(find.text('Profile'));
+      await tester.pumpAndSettle();
+      expect(find.text('Sign Out'), findsOneWidget);
     },
   );
 }

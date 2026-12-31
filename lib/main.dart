@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'screens/auth/login_screen.dart';
 import 'screens/home_dashboard.dart';
 import 'screens/onboarding_screen.dart';
+import 'screens/quiz_screen.dart';
+import 'screens/scenarios_screen.dart';
 import 'screens/splash_screen.dart';
+import 'services/auth_service.dart';
 import 'theme/app_theme.dart';
 
 void main() {
@@ -37,19 +40,24 @@ class MainShell extends StatefulWidget {
 class _MainShellState extends State<MainShell> {
   int _selectedIndex = 0;
 
-  static const List<Widget> _pages = [
-    HomeDashboard(),
-    ExploreTab(),
-    ReportTab(),
-    ProfileTab(),
-  ];
+  void _onTabSelected(int index) {
+    setState(() => _selectedIndex = index);
+  }
 
   @override
   Widget build(BuildContext context) {
+    final pages = [
+      HomeDashboard(onNavigateTab: _onTabSelected),
+      ExploreTab(onNavigateTab: _onTabSelected),
+      const ScenariosScreen(),
+      const QuizScreen(),
+      const ProfileTab(),
+    ];
+
     return Scaffold(
       body: IndexedStack(
         index: _selectedIndex,
-        children: _pages,
+        children: pages,
       ),
       bottomNavigationBar: Container(
         decoration: const BoxDecoration(
@@ -59,9 +67,7 @@ class _MainShellState extends State<MainShell> {
         ),
         child: NavigationBar(
           selectedIndex: _selectedIndex,
-          onDestinationSelected: (index) {
-            setState(() => _selectedIndex = index);
-          },
+          onDestinationSelected: _onTabSelected,
           destinations: const [
             NavigationDestination(
               icon: Icon(Icons.home_outlined),
@@ -74,9 +80,14 @@ class _MainShellState extends State<MainShell> {
               label: 'Explore',
             ),
             NavigationDestination(
-              icon: Icon(Icons.add_circle_outline_rounded),
-              selectedIcon: Icon(Icons.add_circle_rounded),
-              label: 'Report',
+              icon: Icon(Icons.theater_comedy_outlined),
+              selectedIcon: Icon(Icons.theater_comedy_rounded),
+              label: 'Scenarios',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.quiz_outlined),
+              selectedIcon: Icon(Icons.quiz_rounded),
+              label: 'Quiz',
             ),
             NavigationDestination(
               icon: Icon(Icons.person_outline_rounded),
@@ -499,15 +510,17 @@ class _UpdateCard extends StatelessWidget {
 // EXPLORE TAB
 // ---------------------------------------------------------------------------
 class ExploreTab extends StatelessWidget {
-  const ExploreTab({super.key});
+  final ValueChanged<int>? onNavigateTab;
+
+  const ExploreTab({super.key, this.onNavigateTab});
 
   @override
   Widget build(BuildContext context) {
     final items = const [
-      (Icons.map_rounded, 'City Map', 'View live civic reports near you'),
-      (Icons.event_rounded, 'Local Events', 'Town halls and volunteer drives'),
-      (Icons.directions_bus_rounded, 'Transit', 'Schedules and route updates'),
-      (Icons.phone_in_talk_rounded, 'Services', 'Quick directory for help'),
+      (Icons.gavel_rounded, 'Civic Rights', 'Know your fundamental rights'),
+      (Icons.handshake_rounded, 'Civic Duties', 'Build a better society'),
+      (Icons.account_balance_rounded, 'Gov Services', 'Public portals & help'),
+      (Icons.quiz_rounded, 'Daily Quiz', 'Test your civic knowledge'),
     ];
 
     return Scaffold(
@@ -525,37 +538,52 @@ class ExploreTab extends StatelessWidget {
           itemBuilder: (context, index) {
             final item = items[index];
             return Card(
-              child: Padding(
-                padding: const EdgeInsets.all(18),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        color: AppTheme.softOrange,
-                        borderRadius: BorderRadius.circular(14),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(20),
+                onTap: () {
+                  if (index == 3 && onNavigateTab != null) {
+                    onNavigateTab!(3);
+                    return;
+                  }
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text('${item.$2} opened'),
+                      behavior: SnackBarBehavior.floating,
+                    ),
+                  );
+                },
+                child: Padding(
+                  padding: const EdgeInsets.all(18),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: AppTheme.softOrange,
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: Icon(
+                          item.$1,
+                          color: AppTheme.deepOrange,
+                          size: 28,
+                        ),
                       ),
-                      child: Icon(
-                        item.$1,
-                        color: AppTheme.deepOrange,
-                        size: 28,
+                      const SizedBox(height: 14),
+                      Text(
+                        item.$2,
+                        style: Theme.of(context).textTheme.titleMedium,
                       ),
-                    ),
-                    const SizedBox(height: 14),
-                    Text(
-                      item.$2,
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      item.$3,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: AppTheme.textMuted,
-                          ),
-                    ),
-                  ],
+                      const SizedBox(height: 4),
+                      Text(
+                        item.$3,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color: AppTheme.textMuted,
+                            ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             );
@@ -633,6 +661,7 @@ class ProfileTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final user = AuthService.instance.currentUser;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Profile')),
@@ -658,10 +687,13 @@ class ProfileTab extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Alex Citizen', style: textTheme.titleLarge),
+                        Text(
+                          user?.name ?? 'Alex Citizen',
+                          style: textTheme.titleLarge,
+                        ),
                         const SizedBox(height: 2),
                         Text(
-                          'Active Community Member',
+                          user?.email ?? 'Active Community Member',
                           style: textTheme.bodyMedium,
                         ),
                       ],
@@ -672,19 +704,44 @@ class ProfileTab extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
-          const _ProfileOptionTile(
+          _ProfileOptionTile(
             icon: Icons.history_rounded,
-            title: 'My Reports',
+            title: 'My Activity',
+            onTap: () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text('My Activity opened'),
+                  behavior: SnackBarBehavior.floating,
+                ),
+              );
+            },
           ),
           const SizedBox(height: 10),
-          const _ProfileOptionTile(
+          _ProfileOptionTile(
             icon: Icons.bookmark_border_rounded,
-            title: 'Saved Updates',
+            title: 'Saved Items',
+            onTap: () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text('Saved Items opened'),
+                  behavior: SnackBarBehavior.floating,
+                ),
+              );
+            },
           ),
           const SizedBox(height: 10),
-          const _ProfileOptionTile(
-            icon: Icons.settings_outlined,
-            title: 'Settings',
+          _ProfileOptionTile(
+            icon: Icons.logout_rounded,
+            title: 'Sign Out',
+            onTap: () {
+              AuthService.instance.logout();
+              Navigator.of(context).pushAndRemoveUntil(
+                MaterialPageRoute(
+                  builder: (_) => const LoginScreen(nextScreen: MainShell()),
+                ),
+                (route) => false,
+              );
+            },
           ),
         ],
       ),
@@ -695,8 +752,13 @@ class ProfileTab extends StatelessWidget {
 class _ProfileOptionTile extends StatelessWidget {
   final IconData icon;
   final String title;
+  final VoidCallback onTap;
 
-  const _ProfileOptionTile({required this.icon, required this.title});
+  const _ProfileOptionTile({
+    required this.icon,
+    required this.title,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -711,7 +773,7 @@ class _ProfileOptionTile extends StatelessWidget {
           Icons.chevron_right_rounded,
           color: AppTheme.textMuted,
         ),
-        onTap: () {},
+        onTap: onTap,
       ),
     );
   }

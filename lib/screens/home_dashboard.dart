@@ -17,7 +17,9 @@ class _DashboardSectionItem {
 }
 
 class HomeDashboard extends StatefulWidget {
-  const HomeDashboard({super.key});
+  final ValueChanged<int>? onNavigateTab;
+
+  const HomeDashboard({super.key, this.onNavigateTab});
 
   @override
   State<HomeDashboard> createState() => _HomeDashboardState();
@@ -73,6 +75,22 @@ class _HomeDashboardState extends State<HomeDashboard> {
   }
 
   void _openSection(String title) {
+    if (title == 'Scenarios' && widget.onNavigateTab != null) {
+      widget.onNavigateTab!(2);
+      return;
+    }
+    if ((title == 'Civic Quiz' || title == 'Quiz & Challenges') &&
+        widget.onNavigateTab != null) {
+      widget.onNavigateTab!(3);
+      return;
+    }
+    if ((title == 'Civic Rights' ||
+            title == 'Civic Duties' ||
+            title == 'Government Services') &&
+        widget.onNavigateTab != null) {
+      widget.onNavigateTab!(1);
+      return;
+    }
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text('$title section opened'),
