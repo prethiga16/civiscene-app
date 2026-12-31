@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../services/bookmark_service.dart';
 import '../theme/app_theme.dart';
+import '../widgets/bookmark_button.dart';
 
 class _GovServiceItem {
   final IconData icon;
@@ -237,6 +239,14 @@ class _GovernmentServicesScreenState extends State<GovernmentServicesScreen> {
                             color: AppTheme.deepOrange,
                             fontWeight: FontWeight.w600,
                           ),
+                        ),
+                      ),
+                      trailing: BookmarkButton(
+                        item: BookmarkItem(
+                          id: 'service_${service.title}',
+                          title: service.title,
+                          type: 'Service',
+                          subtitle: service.authority,
                         ),
                       ),
                       children: [

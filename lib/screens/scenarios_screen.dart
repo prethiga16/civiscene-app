@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import '../services/bookmark_service.dart';
 import '../theme/app_theme.dart';
+import '../widgets/bookmark_button.dart';
 
 class _ScenarioItem {
   final IconData icon;
@@ -595,6 +597,14 @@ class _ScenariosScreenState extends State<ScenariosScreen> {
                                     ),
                                   ),
                                 ],
+                              ),
+                            ),
+                            BookmarkButton(
+                              item: BookmarkItem(
+                                id: 'scenario_${item.title}',
+                                title: item.title,
+                                type: 'Scenario',
+                                subtitle: item.category,
                               ),
                             ),
                           ],

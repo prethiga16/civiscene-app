@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import '../services/bookmark_service.dart';
 import '../theme/app_theme.dart';
+import '../widgets/bookmark_button.dart';
 
 class _CivicDutyItem {
   final IconData icon;
@@ -215,6 +217,14 @@ class _CivicDutiesScreenState extends State<CivicDutiesScreen> {
                             color: AppTheme.deepOrange,
                             fontWeight: FontWeight.w600,
                           ),
+                        ),
+                      ),
+                      trailing: BookmarkButton(
+                        item: BookmarkItem(
+                          id: 'duty_${item.title}',
+                          title: item.title,
+                          type: 'Duty',
+                          subtitle: item.reference,
                         ),
                       ),
                       children: [

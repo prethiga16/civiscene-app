@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'screens/auth/login_screen.dart';
+import 'screens/bookmarks_screen.dart';
 import 'screens/civic_duties_screen.dart';
 import 'screens/civic_rights_screen.dart';
 import 'screens/government_services_screen.dart';
@@ -9,9 +10,12 @@ import 'screens/quiz_screen.dart';
 import 'screens/scenarios_screen.dart';
 import 'screens/splash_screen.dart';
 import 'services/auth_service.dart';
+import 'services/bookmark_service.dart';
 import 'theme/app_theme.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await BookmarkService.instance.init();
   runApp(const CivisceneApp());
 }
 
@@ -826,14 +830,11 @@ class ProfileTab extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           _ProfileOptionTile(
-            icon: Icons.bookmark_border_rounded,
-            title: 'Saved Items',
+            icon: Icons.bookmark_rounded,
+            title: 'Saved Bookmarks',
             onTap: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Saved Items opened'),
-                  behavior: SnackBarBehavior.floating,
-                ),
+              Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const BookmarksScreen()),
               );
             },
           ),
