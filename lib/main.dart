@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'screens/auth/login_screen.dart';
 import 'screens/civic_duties_screen.dart';
 import 'screens/civic_rights_screen.dart';
+import 'screens/government_services_screen.dart';
 import 'screens/home_dashboard.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/quiz_screen.dart';
@@ -555,6 +556,14 @@ class ExploreTab extends StatelessWidget {
                     Navigator.of(context).push(
                       MaterialPageRoute(
                         builder: (_) => const CivicDutiesScreen(),
+                      ),
+                    );
+                    return;
+                  }
+                  if (index == 2) {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const GovernmentServicesScreen(),
                       ),
                     );
                     return;

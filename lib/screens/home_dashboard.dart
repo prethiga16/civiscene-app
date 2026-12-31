@@ -3,6 +3,7 @@ import '../services/auth_service.dart';
 import '../theme/app_theme.dart';
 import 'civic_duties_screen.dart';
 import 'civic_rights_screen.dart';
+import 'government_services_screen.dart';
 
 class _DashboardSectionItem {
   final IconData icon;
@@ -98,8 +99,10 @@ class _HomeDashboardState extends State<HomeDashboard> {
       );
       return;
     }
-    if (title == 'Government Services' && widget.onNavigateTab != null) {
-      widget.onNavigateTab!(1);
+    if (title == 'Government Services') {
+      Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => const GovernmentServicesScreen()),
+      );
       return;
     }
     ScaffoldMessenger.of(context).showSnackBar(
