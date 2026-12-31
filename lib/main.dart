@@ -512,110 +512,191 @@ class _UpdateCard extends StatelessWidget {
 // ---------------------------------------------------------------------------
 // EXPLORE TAB
 // ---------------------------------------------------------------------------
-class ExploreTab extends StatelessWidget {
+class ExploreTab extends StatefulWidget {
   final ValueChanged<int>? onNavigateTab;
 
   const ExploreTab({super.key, this.onNavigateTab});
 
   @override
+  State<ExploreTab> createState() => _ExploreTabState();
+}
+
+class _ExploreTabState extends State<ExploreTab> {
+  static const List<String> _categories = [
+    'All',
+    'Rights',
+    'Duties',
+    'Services',
+    'Scenarios',
+    'Quiz',
+  ];
+
+  static const List<({IconData icon, String title, String subtitle, String category})>
+      _topics = [
+    (
+      icon: Icons.gavel_rounded,
+      title: 'Civic Rights',
+      subtitle: 'Fundamental Rights, RTE, Consumer & RTI',
+      category: 'Rights',
+    ),
+    (
+      icon: Icons.handshake_rounded,
+      title: 'Civic Duties',
+      subtitle: 'Article 51A & everyday responsibilities',
+      category: 'Duties',
+    ),
+    (
+      icon: Icons.account_balance_rounded,
+      title: 'Government Services',
+      subtitle: 'Aadhaar, PAN, Passport, Voter ID & DL',
+      category: 'Services',
+    ),
+    (
+      icon: Icons.theater_comedy_rounded,
+      title: 'Real-Life Scenarios',
+      subtitle: '30 practical civic situations',
+      category: 'Scenarios',
+    ),
+    (
+      icon: Icons.quiz_rounded,
+      title: 'Daily Quiz',
+      subtitle: 'Test your civic knowledge',
+      category: 'Quiz',
+    ),
+    (
+      icon: Icons.verified_rounded,
+      title: 'Certificates',
+      subtitle: 'Birth, Income, Caste & Domicile',
+      category: 'Services',
+    ),
+  ];
+
+  String _selectedCategory = 'All';
+
+  void _openTopic(String category) {
+    switch (category) {
+      case 'Rights':
+        Navigator.of(context).push(
+          MaterialPageRoute(builder: (_) => const CivicRightsScreen()),
+        );
+      case 'Duties':
+        Navigator.of(context).push(
+          MaterialPageRoute(builder: (_) => const CivicDutiesScreen()),
+        );
+      case 'Services':
+        Navigator.of(context).push(
+          MaterialPageRoute(builder: (_) => const GovernmentServicesScreen()),
+        );
+      case 'Scenarios':
+        widget.onNavigateTab?.call(2);
+      case 'Quiz':
+        widget.onNavigateTab?.call(3);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final items = const [
-      (Icons.gavel_rounded, 'Civic Rights', 'Know your fundamental rights'),
-      (Icons.handshake_rounded, 'Civic Duties', 'Build a better society'),
-      (Icons.account_balance_rounded, 'Gov Services', 'Public portals & help'),
-      (Icons.quiz_rounded, 'Daily Quiz', 'Test your civic knowledge'),
-    ];
+    final filtered = _selectedCategory == 'All'
+        ? _topics
+        : _topics.where((t) => t.category == _selectedCategory).toList();
 
     return Scaffold(
       appBar: AppBar(title: const Text('Explore')),
-      body: Padding(
-        padding: const EdgeInsets.all(20),
-        child: GridView.builder(
-          itemCount: items.length,
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            mainAxisSpacing: 14,
-            crossAxisSpacing: 14,
-            childAspectRatio: 1.0,
+      body: Column(
+        children: [
+          SizedBox(
+            height: 52,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+              itemCount: _categories.length,
+              separatorBuilder: (context, index) => const SizedBox(width: 8),
+              itemBuilder: (context, index) {
+                final cat = _categories[index];
+                final isSelected = cat == _selectedCategory;
+                return ChoiceChip(
+                  label: Text(cat),
+                  selected: isSelected,
+                  onSelected: (_) => setState(() => _selectedCategory = cat),
+                  selectedColor: AppTheme.primaryOrange,
+                  backgroundColor: AppTheme.cardWhite,
+                  labelStyle: TextStyle(
+                    color: isSelected ? Colors.white : AppTheme.textDark,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 12,
+                  ),
+                  side: BorderSide(
+                    color: isSelected
+                        ? AppTheme.primaryOrange
+                        : const Color(0xFFE5E7EB),
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                );
+              },
+            ),
           ),
-          itemBuilder: (context, index) {
-            final item = items[index];
-            return Card(
-              child: InkWell(
-                borderRadius: BorderRadius.circular(20),
-                onTap: () {
-                  if (index == 0) {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => const CivicRightsScreen(),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+              child: GridView.builder(
+                itemCount: filtered.length,
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  mainAxisSpacing: 14,
+                  crossAxisSpacing: 14,
+                  childAspectRatio: 0.95,
+                ),
+                itemBuilder: (context, index) {
+                  final item = filtered[index];
+                  return Card(
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(20),
+                      onTap: () => _openTopic(item.category),
+                      child: Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.all(12),
+                              decoration: BoxDecoration(
+                                color: AppTheme.softOrange,
+                                borderRadius: BorderRadius.circular(14),
+                              ),
+                              child: Icon(
+                                item.icon,
+                                color: AppTheme.deepOrange,
+                                size: 26,
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            Text(
+                              item.title,
+                              style: Theme.of(context).textTheme.titleMedium,
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              item.subtitle,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodySmall
+                                  ?.copyWith(color: AppTheme.textMuted),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ],
+                        ),
                       ),
-                    );
-                    return;
-                  }
-                  if (index == 1) {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => const CivicDutiesScreen(),
-                      ),
-                    );
-                    return;
-                  }
-                  if (index == 2) {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => const GovernmentServicesScreen(),
-                      ),
-                    );
-                    return;
-                  }
-                  if (index == 3 && onNavigateTab != null) {
-                    onNavigateTab!(3);
-                    return;
-                  }
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('${item.$2} opened'),
-                      behavior: SnackBarBehavior.floating,
                     ),
                   );
                 },
-                child: Padding(
-                  padding: const EdgeInsets.all(18),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: AppTheme.softOrange,
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                        child: Icon(
-                          item.$1,
-                          color: AppTheme.deepOrange,
-                          size: 28,
-                        ),
-                      ),
-                      const SizedBox(height: 14),
-                      Text(
-                        item.$2,
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        item.$3,
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: AppTheme.textMuted,
-                            ),
-                      ),
-                    ],
-                  ),
-                ),
               ),
-            );
-          },
-        ),
+            ),
+          ),
+        ],
       ),
     );
   }
