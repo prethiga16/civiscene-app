@@ -23,6 +23,13 @@ class _QuizScreenState extends State<QuizScreen> {
   int _score = 0;
   int? _selectedOption;
   bool _finished = false;
+  late List<int?> _userAnswers;
+
+  @override
+  void initState() {
+    super.initState();
+    _userAnswers = List<int?>.filled(_activeQuestions.length, null);
+  }
 
   List<QuizQuestion> get _activeQuestions => _selectedCategory == 'All'
       ? kQuizQuestions
@@ -37,6 +44,7 @@ class _QuizScreenState extends State<QuizScreen> {
       _score = 0;
       _selectedOption = null;
       _finished = false;
+      _userAnswers = List<int?>.filled(_activeQuestions.length, null);
     });
   }
 
@@ -44,6 +52,7 @@ class _QuizScreenState extends State<QuizScreen> {
     if (_selectedOption != null) return;
     setState(() {
       _selectedOption = index;
+      _userAnswers[_currentIndex] = index;
       if (index == _activeQuestions[_currentIndex].answerIndex) {
         _score++;
       }
@@ -67,7 +76,13 @@ class _QuizScreenState extends State<QuizScreen> {
       _score = 0;
       _selectedOption = null;
       _finished = false;
+      _userAnswers = List<int?>.filled(_activeQuestions.length, null);
     });
+  }
+
+  String _explanationFor(QuizQuestion q) {
+    final correctText = q.options[q.answerIndex];
+    return 'In ${q.category}, the correct answer is "$correctText".';
   }
 
   @override
@@ -75,6 +90,9 @@ class _QuizScreenState extends State<QuizScreen> {
     final textTheme = Theme.of(context).textTheme;
     final questions = _activeQuestions;
     final current = questions[_currentIndex];
+    final wrongCount = questions.length - _score;
+    final percentage =
+        questions.isEmpty ? 0.0 : (_score / questions.length) * 100;
 
     return Scaffold(
       appBar: AppBar(title: Text('Quiz (${questions.length} Qs)')),
@@ -117,43 +135,152 @@ class _QuizScreenState extends State<QuizScreen> {
             child: Padding(
               padding: const EdgeInsets.all(20),
               child: _finished
-                  ? Center(
-                      child: Card(
-                        child: Padding(
-                          padding: const EdgeInsets.all(28),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const Icon(
-                                Icons.emoji_events_rounded,
-                                size: 64,
-                                color: AppTheme.primaryOrange,
-                              ),
-                              const SizedBox(height: 16),
-                              Text(
-                                'Quiz Complete!',
-                                style: textTheme.headlineSmall,
-                              ),
-                              const SizedBox(height: 8),
-                              Text(
-                                'You scored $_score out of ${questions.length}',
-                                style: textTheme.titleMedium?.copyWith(
-                                  color: AppTheme.deepOrange,
+                  ? ListView(
+                      children: [
+                        Card(
+                          child: Padding(
+                            padding: const EdgeInsets.all(24),
+                            child: Column(
+                              children: [
+                                const Icon(
+                                  Icons.emoji_events_rounded,
+                                  size: 58,
+                                  color: AppTheme.primaryOrange,
                                 ),
-                              ),
-                              const SizedBox(height: 24),
-                              FilledButton.icon(
-                                onPressed: _restart,
-                                icon: const Icon(
-                                  Icons.refresh_rounded,
-                                  size: 18,
+                                const SizedBox(height: 12),
+                                Text(
+                                  'Quiz Complete!',
+                                  style: textTheme.headlineSmall,
                                 ),
-                                label: const Text('Retake Quiz'),
-                              ),
-                            ],
+                                const SizedBox(height: 6),
+                                Text(
+                                  'Total Marks: $_score / ${questions.length} (${percentage.toStringAsFixed(1)}%)',
+                                  style: textTheme.titleMedium?.copyWith(
+                                    color: AppTheme.deepOrange,
+                                  ),
+                                ),
+                                const SizedBox(height: 16),
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: _ResultStatTile(
+                                        label: 'Correct',
+                                        value: '$_score',
+                                        color: const Color(0xFF059669),
+                                        bgColor: const Color(0xFFECFDF5),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 10),
+                                    Expanded(
+                                      child: _ResultStatTile(
+                                        label: 'Wrong',
+                                        value: '$wrongCount',
+                                        color: Colors.redAccent,
+                                        bgColor: const Color(0xFFFEF2F2),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 10),
+                                    Expanded(
+                                      child: _ResultStatTile(
+                                        label: 'Percent',
+                                        value:
+                                            '${percentage.toStringAsFixed(0)}%',
+                                        color: AppTheme.deepOrange,
+                                        bgColor: AppTheme.softOrange,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 20),
+                                SizedBox(
+                                  width: double.infinity,
+                                  child: FilledButton.icon(
+                                    onPressed: _restart,
+                                    icon: const Icon(
+                                      Icons.refresh_rounded,
+                                      size: 18,
+                                    ),
+                                    label: const Text('Restart Quiz'),
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
-                      ),
+                        const SizedBox(height: 20),
+                        Text(
+                          'Answers & Explanations',
+                          style: textTheme.titleLarge,
+                        ),
+                        const SizedBox(height: 12),
+                        ...List.generate(questions.length, (i) {
+                          final q = questions[i];
+                          final userPick = _userAnswers[i];
+                          final isRight = userPick == q.answerIndex;
+                          return Padding(
+                            padding: const EdgeInsets.only(bottom: 12),
+                            child: Card(
+                              child: Padding(
+                                padding: const EdgeInsets.all(16),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Icon(
+                                          isRight
+                                              ? Icons.check_circle_rounded
+                                              : Icons.cancel_rounded,
+                                          color: isRight
+                                              ? const Color(0xFF10B981)
+                                              : Colors.redAccent,
+                                          size: 20,
+                                        ),
+                                        const SizedBox(width: 8),
+                                        Expanded(
+                                          child: Text(
+                                            'Q${i + 1}. ${q.question}',
+                                            style: textTheme.titleSmall?.copyWith(
+                                              fontWeight: FontWeight.w700,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    const SizedBox(height: 8),
+                                    if (userPick != null)
+                                      Text(
+                                        'Your answer: ${q.options[userPick]}',
+                                        style: TextStyle(
+                                          color: isRight
+                                              ? const Color(0xFF059669)
+                                              : Colors.redAccent,
+                                          fontSize: 13,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                    Text(
+                                      'Correct answer: ${q.options[q.answerIndex]}',
+                                      style: const TextStyle(
+                                        color: Color(0xFF059669),
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 6),
+                                    Text(
+                                      'Explanation: ${_explanationFor(q)}',
+                                      style: textTheme.bodySmall?.copyWith(
+                                        color: AppTheme.textMuted,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          );
+                        }),
+                      ],
                     )
                   : Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -270,6 +397,24 @@ class _QuizScreenState extends State<QuizScreen> {
                             },
                           ),
                         ),
+                        if (_selectedOption != null) ...[
+                          const SizedBox(height: 8),
+                          Container(
+                            padding: const EdgeInsets.all(12),
+                            decoration: BoxDecoration(
+                              color: AppTheme.softOrange,
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Text(
+                              _explanationFor(current),
+                              style: const TextStyle(
+                                color: AppTheme.deepOrange,
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ],
                         const SizedBox(height: 12),
                         FilledButton(
                           onPressed:
@@ -282,6 +427,52 @@ class _QuizScreenState extends State<QuizScreen> {
                         ),
                       ],
                     ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ResultStatTile extends StatelessWidget {
+  final String label;
+  final String value;
+  final Color color;
+  final Color bgColor;
+
+  const _ResultStatTile({
+    required this.label,
+    required this.value,
+    required this.color,
+    required this.bgColor,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+      decoration: BoxDecoration(
+        color: bgColor,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Column(
+        children: [
+          Text(
+            value,
+            style: TextStyle(
+              color: color,
+              fontSize: 20,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            label,
+            style: TextStyle(
+              color: color,
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
             ),
           ),
         ],
