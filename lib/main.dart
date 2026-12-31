@@ -6,6 +6,7 @@ import 'screens/civic_rights_screen.dart';
 import 'screens/government_services_screen.dart';
 import 'screens/home_dashboard.dart';
 import 'screens/onboarding_screen.dart';
+import 'screens/profile_screen.dart';
 import 'screens/quiz_screen.dart';
 import 'screens/scenarios_screen.dart';
 import 'screens/splash_screen.dart';
@@ -58,7 +59,18 @@ class _MainShellState extends State<MainShell> {
       ExploreTab(onNavigateTab: _onTabSelected),
       const ScenariosScreen(),
       const QuizScreen(),
-      const ProfileTab(),
+      ProfileScreen(
+        onStartQuiz: () => _onTabSelected(3),
+        onSignOut: () {
+          AuthService.instance.logout();
+          Navigator.of(context).pushAndRemoveUntil(
+            MaterialPageRoute(
+              builder: (_) => const LoginScreen(nextScreen: MainShell()),
+            ),
+            (route) => false,
+          );
+        },
+      ),
     ];
 
     return Scaffold(
