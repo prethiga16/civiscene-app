@@ -12,11 +12,13 @@ import 'screens/scenarios_screen.dart';
 import 'screens/splash_screen.dart';
 import 'services/auth_service.dart';
 import 'services/bookmark_service.dart';
+import 'services/notification_service.dart';
 import 'theme/app_theme.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await BookmarkService.instance.init();
+  await NotificationService.instance.init();
   runApp(const CivisceneApp());
 }
 

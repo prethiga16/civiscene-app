@@ -4,6 +4,7 @@ import '../theme/app_theme.dart';
 import 'civic_duties_screen.dart';
 import 'civic_rights_screen.dart';
 import 'government_services_screen.dart';
+import 'notifications_screen.dart';
 
 class _DashboardSectionItem {
   final IconData icon;
@@ -158,6 +159,12 @@ class _HomeDashboardState extends State<HomeDashboard> {
     if ((title == 'Civic Quiz' || title == 'Quiz & Challenges') &&
         widget.onNavigateTab != null) {
       widget.onNavigateTab!(3);
+      return;
+    }
+    if (title == 'Notifications') {
+      Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => const NotificationsScreen()),
+      );
       return;
     }
     if (title == 'Civic Rights') {
