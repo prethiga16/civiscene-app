@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'screens/auth/login_screen.dart';
+import 'screens/home_dashboard.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/splash_screen.dart';
 import 'theme/app_theme.dart';
@@ -37,7 +38,7 @@ class _MainShellState extends State<MainShell> {
   int _selectedIndex = 0;
 
   static const List<Widget> _pages = [
-    HomeTab(),
+    HomeDashboard(),
     ExploreTab(),
     ReportTab(),
     ProfileTab(),
