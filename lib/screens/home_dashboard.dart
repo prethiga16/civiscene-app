@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../services/auth_service.dart';
 import '../theme/app_theme.dart';
+import 'civic_duties_screen.dart';
 import 'civic_rights_screen.dart';
 
 class _DashboardSectionItem {
@@ -91,8 +92,13 @@ class _HomeDashboardState extends State<HomeDashboard> {
       );
       return;
     }
-    if ((title == 'Civic Duties' || title == 'Government Services') &&
-        widget.onNavigateTab != null) {
+    if (title == 'Civic Duties') {
+      Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => const CivicDutiesScreen()),
+      );
+      return;
+    }
+    if (title == 'Government Services' && widget.onNavigateTab != null) {
       widget.onNavigateTab!(1);
       return;
     }
