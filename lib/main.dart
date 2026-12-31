@@ -13,6 +13,7 @@ import 'screens/splash_screen.dart';
 import 'l10n/app_strings.dart';
 import 'services/auth_service.dart';
 import 'services/bookmark_service.dart';
+import 'services/local_storage_service.dart';
 import 'services/notification_service.dart';
 import 'services/settings_service.dart';
 import 'theme/app_theme.dart';
@@ -22,6 +23,7 @@ void main() async {
   await BookmarkService.instance.init();
   await NotificationService.instance.init();
   await SettingsService.instance.init();
+  await LocalStorageService.instance.init();
   runApp(const CivisceneApp());
 }
 

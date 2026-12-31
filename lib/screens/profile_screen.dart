@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import '../l10n/app_strings.dart';
 import '../services/auth_service.dart';
 import '../services/bookmark_service.dart';
+import '../services/local_storage_service.dart';
 import '../services/settings_service.dart';
 import '../theme/app_theme.dart';
 import 'bookmarks_screen.dart';
+import 'notes_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   final VoidCallback onSignOut;
@@ -307,6 +309,42 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       MaterialPageRoute(
                         builder: (_) => const BookmarksScreen(),
                       ),
+                    );
+                  },
+                ),
+              );
+            },
+          ),
+
+          const SizedBox(height: 10),
+
+          // My Notes (Offline)
+          ListenableBuilder(
+            listenable: LocalStorageService.instance,
+            builder: (context, _) {
+              final noteCount = LocalStorageService.instance.notes.length;
+              return Card(
+                child: ListTile(
+                  leading: const Icon(
+                    Icons.note_alt_outlined,
+                    color: AppTheme.primaryOrange,
+                  ),
+                  title: Text('My Notes (Offline)', style: textTheme.titleMedium),
+                  subtitle: Text(
+                    noteCount == 0
+                        ? 'Save personal study notes offline'
+                        : '$noteCount saved notes',
+                    style: textTheme.bodySmall?.copyWith(
+                      color: AppTheme.textMuted,
+                    ),
+                  ),
+                  trailing: const Icon(
+                    Icons.chevron_right_rounded,
+                    color: AppTheme.textMuted,
+                  ),
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const NotesScreen()),
                     );
                   },
                 ),
