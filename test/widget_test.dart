@@ -1,43 +1,45 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:civiscene/main.dart';
 
 void main() {
   testWidgets(
-    'Splash transitions to 3 welcome screens with Next, Skip, and Get Started',
+    'Splash -> Onboarding -> Login with validation and authentication',
     (WidgetTester tester) async {
       await tester.pumpWidget(const CivisceneApp());
 
       // Splash screen
       expect(find.text('Civiscene'), findsOneWidget);
-      expect(
-        find.text('Know Your Rights. Understand Your Duties.'),
-        findsOneWidget,
-      );
-
-      // Transition to OnboardingScreen
       await tester.pump(const Duration(milliseconds: 2600));
       await tester.pumpAndSettle();
 
-      // Slide 1
+      // Onboarding -> Skip to Login
       expect(find.text('Know Your Rights'), findsOneWidget);
-      expect(find.text('Skip'), findsOneWidget);
-      expect(find.text('Next'), findsOneWidget);
-
-      // Tap Next -> Slide 2
-      await tester.tap(find.text('Next'));
+      await tester.tap(find.text('Skip'));
       await tester.pumpAndSettle();
-      expect(find.text('Understand Your Duties'), findsOneWidget);
 
-      // Tap Next -> Slide 3
-      await tester.tap(find.text('Next'));
-      await tester.pumpAndSettle();
-      expect(find.text('Shape Your City'), findsOneWidget);
-      expect(find.text('Get Started'), findsOneWidget);
+      // Login screen validation check
+      expect(find.text('Welcome Back'), findsOneWidget);
+      await tester.tap(find.text('Login'));
+      await tester.pump();
+      expect(find.text('Please enter your email address.'), findsOneWidget);
+      expect(find.text('Please enter your password.'), findsOneWidget);
 
-      // Tap Get Started -> MainShell
-      await tester.tap(find.text('Get Started'));
+      // Login with demo credentials
+      await tester.enterText(
+        find.byType(TextFormField).at(0),
+        'demo@civiscene.app',
+      );
+      await tester.enterText(
+        find.byType(TextFormField).at(1),
+        'Password123',
+      );
+      await tester.tap(find.text('Login'));
+      await tester.pump(const Duration(milliseconds: 600));
       await tester.pumpAndSettle();
+
+      // MainShell bottom navigation should now be visible
       expect(find.text('Home'), findsOneWidget);
       expect(find.text('Explore'), findsOneWidget);
       expect(find.text('Report'), findsOneWidget);

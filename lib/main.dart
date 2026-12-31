@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'screens/auth/login_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/splash_screen.dart';
 import 'theme/app_theme.dart';
@@ -17,7 +18,9 @@ class CivisceneApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       home: const SplashScreen(
-        nextScreen: OnboardingScreen(nextScreen: MainShell()),
+        nextScreen: OnboardingScreen(
+          nextScreen: LoginScreen(nextScreen: MainShell()),
+        ),
       ),
     );
   }
