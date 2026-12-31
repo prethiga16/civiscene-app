@@ -51,10 +51,10 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Question 1 of 3'), findsOneWidget);
 
-      // Verify tapping Scenarios tab opens scenarios
+      // Verify tapping Scenarios tab opens scenarios (30 total)
       await tester.tap(find.text('Scenarios').last);
       await tester.pumpAndSettle();
-      expect(find.text('Broken Streetlight'), findsOneWidget);
+      expect(find.text('Riding Without a Helmet'), findsOneWidget);
 
       // Verify tapping Profile tab shows signed-in user and Sign Out
       await tester.tap(find.text('Profile'));
