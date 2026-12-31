@@ -28,6 +28,20 @@ class HomeDashboard extends StatefulWidget {
   State<HomeDashboard> createState() => _HomeDashboardState();
 }
 
+class _SearchEntry {
+  final IconData icon;
+  final String title;
+  final String type; // Right, Duty, Service, Scenario
+  final String subtitle;
+
+  const _SearchEntry({
+    required this.icon,
+    required this.title,
+    required this.type,
+    required this.subtitle,
+  });
+}
+
 class _HomeDashboardState extends State<HomeDashboard> {
   final _searchController = TextEditingController();
   String _query = '';
@@ -37,26 +51,65 @@ class _HomeDashboardState extends State<HomeDashboard> {
       icon: Icons.gavel_rounded,
       title: 'Civic Rights',
       subtitle: 'Equality, freedom, education & constitutional protections.',
-      tag: '6 Modules',
+      tag: '9 Rights',
     ),
     _DashboardSectionItem(
       icon: Icons.handshake_rounded,
       title: 'Civic Duties',
       subtitle: 'Responsibilities every citizen owes to the community.',
-      tag: '5 Modules',
+      tag: '9 Duties',
     ),
     _DashboardSectionItem(
       icon: Icons.account_balance_rounded,
       title: 'Government Services',
-      subtitle: 'ID cards, passports, utility portals & public helplines.',
-      tag: '8 Services',
+      subtitle: 'Aadhaar, PAN, passport, voter ID, DL & ration card.',
+      tag: '7 Services',
     ),
     _DashboardSectionItem(
       icon: Icons.theater_comedy_rounded,
       title: 'Scenarios',
-      subtitle: 'Practice real-world civic decisions step by step.',
-      tag: '12 Cases',
+      subtitle: 'Practice 30 real-world civic decisions step by step.',
+      tag: '30 Cases',
     ),
+  ];
+
+  static const List<_SearchEntry> _searchIndex = [
+    // Civic Rights
+    _SearchEntry(icon: Icons.balance_rounded, title: 'Right to Equality', type: 'Right', subtitle: 'Articles 14–18, Constitution of India'),
+    _SearchEntry(icon: Icons.record_voice_over_rounded, title: 'Right to Freedom', type: 'Right', subtitle: 'Articles 19–22, Constitution of India'),
+    _SearchEntry(icon: Icons.shield_rounded, title: 'Right against Exploitation', type: 'Right', subtitle: 'Articles 23–24, Constitution of India'),
+    _SearchEntry(icon: Icons.temple_hindu_rounded, title: 'Right to Freedom of Religion', type: 'Right', subtitle: 'Articles 25–28, Constitution of India'),
+    _SearchEntry(icon: Icons.menu_book_rounded, title: 'Cultural and Educational Rights', type: 'Right', subtitle: 'Articles 29–30, Constitution of India'),
+    _SearchEntry(icon: Icons.gavel_rounded, title: 'Right to Constitutional Remedies', type: 'Right', subtitle: 'Article 32, Constitution of India'),
+    _SearchEntry(icon: Icons.school_rounded, title: 'Right to Education (RTE)', type: 'Right', subtitle: 'Article 21A & RTE Act, 2009'),
+    _SearchEntry(icon: Icons.shopping_bag_rounded, title: 'Consumer Rights', type: 'Right', subtitle: 'Consumer Protection Act, 2019'),
+    _SearchEntry(icon: Icons.info_outline_rounded, title: 'Right to Information (RTI)', type: 'Right', subtitle: 'RTI Act, 2005'),
+    // Civic Duties
+    _SearchEntry(icon: Icons.flag_rounded, title: 'Respect Constitution & National Symbols', type: 'Duty', subtitle: 'Article 51A(a)'),
+    _SearchEntry(icon: Icons.diversity_3_rounded, title: 'Promote Harmony & Brotherhood', type: 'Duty', subtitle: 'Article 51A(e)'),
+    _SearchEntry(icon: Icons.park_rounded, title: 'Protect Environment & Wildlife', type: 'Duty', subtitle: 'Article 51A(g)'),
+    _SearchEntry(icon: Icons.science_rounded, title: 'Develop Scientific Temper', type: 'Duty', subtitle: 'Article 51A(h)'),
+    _SearchEntry(icon: Icons.domain_rounded, title: 'Safeguard Public Property', type: 'Duty', subtitle: 'Article 51A(i)'),
+    _SearchEntry(icon: Icons.school_rounded, title: 'Ensure Education for Children', type: 'Duty', subtitle: 'Article 51A(k)'),
+    _SearchEntry(icon: Icons.how_to_vote_rounded, title: 'Vote Responsibly', type: 'Duty', subtitle: 'Everyday civic duty'),
+    _SearchEntry(icon: Icons.traffic_rounded, title: 'Follow Traffic & Safety Rules', type: 'Duty', subtitle: 'Everyday civic duty'),
+    _SearchEntry(icon: Icons.recycling_rounded, title: 'Cleanliness & Paying Taxes', type: 'Duty', subtitle: 'Everyday civic duty'),
+    // Government Services
+    _SearchEntry(icon: Icons.fingerprint_rounded, title: 'Aadhaar Card', type: 'Service', subtitle: 'UIDAI • myaadhaar.uidai.gov.in'),
+    _SearchEntry(icon: Icons.credit_card_rounded, title: 'PAN Card', type: 'Service', subtitle: 'Income Tax Dept / NSDL'),
+    _SearchEntry(icon: Icons.flight_takeoff_rounded, title: 'Passport', type: 'Service', subtitle: 'Passport Seva • passportindia.gov.in'),
+    _SearchEntry(icon: Icons.how_to_vote_rounded, title: 'Voter ID (EPIC)', type: 'Service', subtitle: 'Election Commission • voters.eci.gov.in'),
+    _SearchEntry(icon: Icons.directions_car_rounded, title: 'Driving Licence', type: 'Service', subtitle: 'Parivahan • parivahan.gov.in'),
+    _SearchEntry(icon: Icons.rice_bowl_rounded, title: 'Ration Card', type: 'Service', subtitle: 'NFSA • nfsa.gov.in'),
+    _SearchEntry(icon: Icons.verified_rounded, title: 'Certificates (Birth, Income, Caste)', type: 'Service', subtitle: 'DigiLocker & State e-District'),
+    // Real-life Scenarios
+    _SearchEntry(icon: Icons.two_wheeler_rounded, title: 'Riding Without a Helmet', type: 'Scenario', subtitle: 'Traffic Rules'),
+    _SearchEntry(icon: Icons.local_hospital_rounded, title: 'Blocking an Ambulance', type: 'Scenario', subtitle: 'Traffic Rules'),
+    _SearchEntry(icon: Icons.directions_bus_rounded, title: 'Vandalism in Public Bus', type: 'Scenario', subtitle: 'Public Property'),
+    _SearchEntry(icon: Icons.work_outline_rounded, title: 'Bias in Job Hiring', type: 'Scenario', subtitle: 'Discrimination'),
+    _SearchEntry(icon: Icons.how_to_vote_rounded, title: 'Cash for Votes', type: 'Scenario', subtitle: 'Voting'),
+    _SearchEntry(icon: Icons.receipt_long_rounded, title: 'Overcharging Above MRP', type: 'Scenario', subtitle: 'Consumer Complaints'),
+    _SearchEntry(icon: Icons.recycling_rounded, title: 'Mixed Waste Disposal', type: 'Scenario', subtitle: 'Environment'),
   ];
 
   @override
@@ -65,16 +118,36 @@ class _HomeDashboardState extends State<HomeDashboard> {
     super.dispose();
   }
 
-  List<_DashboardSectionItem> get _filteredSections {
+  List<_SearchEntry> get _searchResults {
     final q = _query.trim().toLowerCase();
-    if (q.isEmpty) return _coreSections;
-    return _coreSections
+    if (q.isEmpty) return const [];
+    return _searchIndex
         .where(
-          (item) =>
-              item.title.toLowerCase().contains(q) ||
-              item.subtitle.toLowerCase().contains(q),
+          (entry) =>
+              entry.title.toLowerCase().contains(q) ||
+              entry.type.toLowerCase().contains(q) ||
+              entry.subtitle.toLowerCase().contains(q),
         )
         .toList();
+  }
+
+  void _openSearchEntry(_SearchEntry entry) {
+    switch (entry.type) {
+      case 'Right':
+        Navigator.of(context).push(
+          MaterialPageRoute(builder: (_) => const CivicRightsScreen()),
+        );
+      case 'Duty':
+        Navigator.of(context).push(
+          MaterialPageRoute(builder: (_) => const CivicDutiesScreen()),
+        );
+      case 'Service':
+        Navigator.of(context).push(
+          MaterialPageRoute(builder: (_) => const GovernmentServicesScreen()),
+        );
+      case 'Scenario':
+        widget.onNavigateTab?.call(2);
+    }
   }
 
   void _openSection(String title) {
@@ -118,7 +191,8 @@ class _HomeDashboardState extends State<HomeDashboard> {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final userName = AuthService.instance.currentUser?.name ?? 'Citizen';
-    final sections = _filteredSections;
+    final isSearching = _query.trim().isNotEmpty;
+    final searchResults = _searchResults;
 
     return CustomScrollView(
       slivers: [
@@ -325,13 +399,101 @@ class _HomeDashboardState extends State<HomeDashboard> {
 
               const SizedBox(height: 26),
 
+              if (isSearching) ...[
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text('Search Results', style: textTheme.titleLarge),
+                    Text(
+                      '${searchResults.length} found',
+                      style: textTheme.bodySmall?.copyWith(
+                        color: AppTheme.textMuted,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                if (searchResults.isEmpty)
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: Column(
+                        children: [
+                          const Icon(
+                            Icons.search_off_rounded,
+                            size: 40,
+                            color: AppTheme.textMuted,
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            'No results for "$_query"',
+                            style: textTheme.titleMedium,
+                          ),
+                        ],
+                      ),
+                    ),
+                  )
+                else
+                  ...searchResults.map(
+                    (entry) => Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: Card(
+                        child: ListTile(
+                          leading: Container(
+                            width: 44,
+                            height: 44,
+                            decoration: BoxDecoration(
+                              color: AppTheme.softOrange,
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Icon(
+                              entry.icon,
+                              color: AppTheme.deepOrange,
+                            ),
+                          ),
+                          title: Text(
+                            entry.title,
+                            style: textTheme.titleMedium,
+                          ),
+                          subtitle: Text(
+                            entry.subtitle,
+                            style: textTheme.bodySmall?.copyWith(
+                              color: AppTheme.textMuted,
+                            ),
+                          ),
+                          trailing: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 3,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppTheme.softOrange,
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: Text(
+                              entry.type,
+                              style: const TextStyle(
+                                color: AppTheme.deepOrange,
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                          onTap: () => _openSearchEntry(entry),
+                        ),
+                      ),
+                    ),
+                  ),
+                const SizedBox(height: 24),
+              ],
+
               // Main Sections Header
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text('Explore Sections', style: textTheme.titleLarge),
                   Text(
-                    '${sections.length} available',
+                    '${_coreSections.length} available',
                     style: textTheme.bodySmall?.copyWith(
                       color: AppTheme.textMuted,
                     ),
@@ -340,36 +502,15 @@ class _HomeDashboardState extends State<HomeDashboard> {
               ),
               const SizedBox(height: 12),
 
-              if (sections.isEmpty)
-                Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(24),
-                    child: Column(
-                      children: [
-                        const Icon(
-                          Icons.search_off_rounded,
-                          size: 40,
-                          color: AppTheme.textMuted,
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          'No sections match "$_query"',
-                          style: textTheme.titleMedium,
-                        ),
-                      ],
-                    ),
-                  ),
-                )
-              else
-                ...sections.map(
-                  (item) => Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: _DashboardCard(
-                      item: item,
-                      onTap: () => _openSection(item.title),
-                    ),
+              ..._coreSections.map(
+                (item) => Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: _DashboardCard(
+                    item: item,
+                    onTap: () => _openSection(item.title),
                   ),
                 ),
+              ),
 
               const SizedBox(height: 12),
 
